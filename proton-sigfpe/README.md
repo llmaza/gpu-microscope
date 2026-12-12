@@ -44,7 +44,7 @@ and `InstrumentationProfiler::getParserConfig` divides the buffer size by the ke
   - main's run is in `../proton-keyerror/results/4_clean_main_full_proton_suite`.
 
   The 29 failures are environmental and identical on main:
-  - one CUPTI PC-sampling test is refused by this machine's profiling permissions;
+  - `test_pcsampling` fails with `CUPTI_ERROR_HARDWARE_BUSY` (26, "the performance monitoring hardware is in use by other client");
   - 26 tests then fail with a session-mode error;
   - two CLI tests need entry points on `PATH`.
 

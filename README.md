@@ -65,6 +65,13 @@ The fix lets the Python metadata map persist across sessions, as libproton's doe
   are byte-for-byte unchanged and contain the build machine's source paths.
 - The raw research ledger and the internal review packages are not part of this repository.
 
+## Corrections
+
+- 2026-12-12: The Proton suite comparisons first said that `test_pcsampling` was refused by this machine's
+  profiling permissions. The error is `CUPTI_ERROR_HARDWARE_BUSY` (26): "the performance monitoring hardware is in
+  use by other client". It is not a permission error. The READMEs, `PR.md` files and both PR descriptions are
+  corrected. The test results are unchanged.
+
 ## License
 
 The scripts and documentation here are Apache-2.0 (see `LICENSE`). The `.patch` files modify Triton, which is MIT

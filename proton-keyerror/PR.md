@@ -23,7 +23,7 @@ raised `KeyError` for that kernel.
   - this PR: 116 passed, with the same 29 failures and skips.
 
   The 29 failures are environmental and identical on main:
-  - one CUPTI PC-sampling test is refused by this machine's profiling permissions;
+  - `test_pcsampling` fails with `CUPTI_ERROR_HARDWARE_BUSY` (26, "the performance monitoring hardware is in use by other client");
   - 26 `test_profile.py` tests then fail with "Cannot add a session with the same profiler but a different mode";
   - two CLI tests need the `proton` / `proton-viewer` entry points on `PATH`.
 - Independent of #13239 (SIGFPE fix): the two branches merge cleanly, and with both applied the suite gives 118

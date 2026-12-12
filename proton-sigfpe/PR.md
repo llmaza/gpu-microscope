@@ -117,7 +117,7 @@ If you would rather keep the PR to the Python change and the test, I'm happy to 
   - this PR: 117 passed, with the same 29 failures and skips.
 
   The 29 failures are environmental and identical on main:
-  - one CUPTI PC-sampling test is refused by this machine's profiling permissions;
+  - `test_pcsampling` fails with `CUPTI_ERROR_HARDWARE_BUSY` (26, "the performance monitoring hardware is in use by other client");
   - 26 `test_profile.py` tests then fail with "Cannot add a session with the same profiler but a different mode";
   - two CLI tests need the `proton` / `proton-viewer` entry points on `PATH`.
 - A separate script checks longer sequences in one process:
