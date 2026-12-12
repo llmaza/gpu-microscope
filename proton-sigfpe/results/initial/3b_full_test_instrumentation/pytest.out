@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <triton>
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.3
+collecting ... collected 35 items
+
+third_party/proton/test/test_instrumentation.py::test_mode_str[default] PASSED [  2%]
+third_party/proton/test/test_instrumentation.py::test_mode_str[default:metric_type=cycle] PASSED [  5%]
+third_party/proton/test/test_instrumentation.py::test_mode_str[default:metric_type=cycle:buffer_size=4096] PASSED [  8%]
+third_party/proton/test/test_instrumentation.py::test_mode_str[mma] PASSED [ 11%]
+third_party/proton/test/test_instrumentation.py::test_mode_obj[mode0] PASSED [ 14%]
+third_party/proton/test/test_instrumentation.py::test_mode_obj[mode1] PASSED [ 17%]
+third_party/proton/test/test_instrumentation.py::test_mode_obj[mode2] PASSED [ 20%]
+third_party/proton/test/test_instrumentation.py::test_mode_obj[mode3] PASSED [ 22%]
+third_party/proton/test/test_instrumentation.py::test_jit PASSED         [ 25%]
+third_party/proton/test/test_instrumentation.py::test_record[operator] PASSED [ 28%]
+third_party/proton/test/test_instrumentation.py::test_record[context_manager] PASSED [ 31%]
+third_party/proton/test/test_instrumentation.py::test_event PASSED       [ 34%]
+third_party/proton/test/test_instrumentation.py::test_gluon_event PASSED [ 37%]
+third_party/proton/test/test_instrumentation.py::test_gluon_warp_specialized_event PASSED [ 40%]
+third_party/proton/test/test_instrumentation.py::test_gluon_warp_specialized_dynamic_event PASSED [ 42%]
+third_party/proton/test/test_instrumentation.py::test_select_ids PASSED  [ 45%]
+third_party/proton/test/test_instrumentation.py::test_no_scope_zero_scratch PASSED [ 48%]
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False] PASSED [ 51%]
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True] PASSED [ 54%]
+third_party/proton/test/test_instrumentation.py::test_tree[triton] PASSED [ 57%]
+third_party/proton/test/test_instrumentation.py::test_tree[None] PASSED  [ 60%]
+third_party/proton/test/test_instrumentation.py::test_trace PASSED       [ 62%]
+third_party/proton/test/test_instrumentation.py::test_multi_session PASSED [ 65%]
+third_party/proton/test/test_instrumentation.py::test_autotune PASSED    [ 68%]
+third_party/proton/test/test_instrumentation.py::test_warp_spec PASSED   [ 71%]
+third_party/proton/test/test_instrumentation.py::test_timeline PASSED    [ 74%]
+third_party/proton/test/test_instrumentation.py::test_globaltime PASSED  [ 77%]
+third_party/proton/test/test_instrumentation.py::test_overhead PASSED    [ 80%]
+third_party/proton/test/test_instrumentation.py::test_gmem_buffer PASSED [ 82%]
+third_party/proton/test/test_instrumentation.py::test_event_args PASSED  [ 85%]
+third_party/proton/test/test_instrumentation.py::test_threaded_kernel_call PASSED [ 88%]
+third_party/proton/test/test_instrumentation.py::test_gluon_clc_profile[tree-.hatchet] PASSED [ 91%]
+third_party/proton/test/test_instrumentation.py::test_gluon_clc_profile[trace-.chrome_trace] PASSED [ 94%]
+third_party/proton/test/test_instrumentation.py::test_tensor_descriptor[1] PASSED [ 97%]
+third_party/proton/test/test_instrumentation.py::test_tensor_descriptor[2] SKIPPED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_str[default]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_str[default:metric_type=cycle]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_str[default:metric_type=cycle:buffer_size=4096]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_str[mma]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_obj[mode0]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_obj[mode1]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_obj[mode2]
+PASSED third_party/proton/test/test_instrumentation.py::test_mode_obj[mode3]
+PASSED third_party/proton/test/test_instrumentation.py::test_jit
+PASSED third_party/proton/test/test_instrumentation.py::test_record[operator]
+PASSED third_party/proton/test/test_instrumentation.py::test_record[context_manager]
+PASSED third_party/proton/test/test_instrumentation.py::test_event
+PASSED third_party/proton/test/test_instrumentation.py::test_gluon_event
+PASSED third_party/proton/test/test_instrumentation.py::test_gluon_warp_specialized_event
+PASSED third_party/proton/test/test_instrumentation.py::test_gluon_warp_specialized_dynamic_event
+PASSED third_party/proton/test/test_instrumentation.py::test_select_ids
+PASSED third_party/proton/test/test_instrumentation.py::test_no_scope_zero_scratch
+PASSED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False]
+PASSED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True]
+PASSED third_party/proton/test/test_instrumentation.py::test_tree[triton]
+PASSED third_party/proton/test/test_instrumentation.py::test_tree[None]
+PASSED third_party/proton/test/test_instrumentation.py::test_trace
+PASSED third_party/proton/test/test_instrumentation.py::test_multi_session
+PASSED third_party/proton/test/test_instrumentation.py::test_autotune
+PASSED third_party/proton/test/test_instrumentation.py::test_warp_spec
+PASSED third_party/proton/test/test_instrumentation.py::test_timeline
+PASSED third_party/proton/test/test_instrumentation.py::test_globaltime
+PASSED third_party/proton/test/test_instrumentation.py::test_overhead
+PASSED third_party/proton/test/test_instrumentation.py::test_gmem_buffer
+PASSED third_party/proton/test/test_instrumentation.py::test_event_args
+PASSED third_party/proton/test/test_instrumentation.py::test_threaded_kernel_call
+PASSED third_party/proton/test/test_instrumentation.py::test_gluon_clc_profile[tree-.hatchet]
+PASSED third_party/proton/test/test_instrumentation.py::test_gluon_clc_profile[trace-.chrome_trace]
+PASSED third_party/proton/test/test_instrumentation.py::test_tensor_descriptor[1]
+SKIPPED [1] third_party/proton/test/test_instrumentation.py:1324: CTAs is unsupported for these cards
+======================== 34 passed, 1 skipped in 9.12s =========================
+pytest exit=0

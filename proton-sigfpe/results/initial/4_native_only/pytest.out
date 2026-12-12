@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <triton>
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.3
+collecting ... collected 35 items / 33 deselected / 2 selected
+
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False] PASSED [ 50%]
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_scoped_then_unscoped[True] ________________________
+third_party/proton/test/test_instrumentation.py:528: in test_scoped_then_unscoped
+    assert header[4].item() == 0
+E   assert 2176 == 0
+E    +  where 2176 = <built-in method item of Tensor object at 0x7d5f9635ba20>()
+E    +    where <built-in method item of Tensor object at 0x7d5f9635ba20> = tensor(2176, dtype=torch.int32).item
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False]
+FAILED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True]
+================== 1 failed, 1 passed, 33 deselected in 2.82s ==================
+pytest exit=1

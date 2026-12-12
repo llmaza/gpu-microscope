@@ -1,0 +1,11 @@
+{"session": 0, "seq": "SUUSUS", "host_buffer": false, "x": 33.0, "x_expected": 33, "scoped_events": 3, "scoped_launches_while_active": 3, "unscoped_events": 0, "payload_size_after_unscoped": [], "active_count_after_finalize": 0, "pass": true}
+{"session": 1, "seq": "SU-US+SU", "host_buffer": false, "x": 33.0, "x_expected": 33, "scoped_events": 2, "scoped_launches_while_active": 2, "unscoped_events": 0, "payload_size_after_unscoped": [], "active_count_after_finalize": 0, "pass": true}
+{"session": 2, "seq": "SUSU", "host_buffer": false, "x": 22.0, "x_expected": 22, "scoped_events": 2, "scoped_launches_while_active": 2, "unscoped_events": 0, "payload_size_after_unscoped": [], "active_count_after_finalize": 0, "pass": true}
+OVERALL PASS
+plans=[0 1 3] exit=0
+{"session": 0, "seq": "USSUUS", "host_buffer": true, "x": 33.0, "x_expected": 33, "scoped_events": 3, "scoped_launches_while_active": 3, "unscoped_events": 0, "payload_size_after_unscoped": [0, 0, 0], "active_count_after_finalize": 0, "pass": true}
+OVERALL PASS
+plans=[2] exit=0
+{"session": 0, "seq": "SUSU", "host_buffer": true, "x": 22.0, "x_expected": 22, "scoped_events": 2, "scoped_launches_while_active": 2, "unscoped_events": 0, "payload_size_after_unscoped": [0, 0], "active_count_after_finalize": 0, "pass": true}
+OVERALL PASS
+plans=[4] exit=0

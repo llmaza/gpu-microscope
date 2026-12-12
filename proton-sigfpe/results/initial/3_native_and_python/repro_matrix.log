@@ -1,0 +1,5 @@
+ repro case=crash exit=0
+ repro case=scoped exit=0
+ repro case=unscoped exit=0
+ repro case=reversed exit=0
+ repro case=crash exit=0

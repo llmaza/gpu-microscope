@@ -1,0 +1,23 @@
+{"session": 0, "seq": "SUUSUS", "host_buffer": false, "x": 33.0, "x_expected": 33, "scoped_events": 12, "scoped_launches_while_active": 3, "unscoped_events": 0, "payload_size_after_unscoped": [], "active_count_after_finalize": 0, "pass": false}
+{"session": 1, "seq": "SU-US+SU", "host_buffer": false, "x": 33.0, "x_expected": 33, "scoped_events": 8, "scoped_launches_while_active": 2, "unscoped_events": 0, "payload_size_after_unscoped": [], "active_count_after_finalize": 0, "pass": false}
+Traceback (most recent call last):
+  File "<work>/state_check.py", line 42, in <module>
+    K[c][(1, )](x)
+  File "<triton>/python/triton/runtime/jit.py", line 377, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<triton>/python/triton/runtime/jit.py", line 797, in run
+    kernel.run(grid_0, grid_1, grid_2, stream, kernel.function, kernel.packed_metadata, launch_metadata,
+  File "<triton>/python/triton/backends/nvidia/driver.py", line 369, in __call__
+    self.launch(gridX, gridY, gridZ, stream, function, self.launch_cooperative_grid, self.launch_pdl,
+  File "<triton>/python/triton/knobs.py", line 433, in __call__
+    call(*args, **kwargs)
+  File "<triton>/python/triton/profiler/hooks/hook.py", line 61, in exit
+    hook.exit(metadata)
+  File "<triton>/python/triton/profiler/hooks/instrumentation.py", line 256, in exit
+    self._populate_host_buffer(func)
+  File "<triton>/python/triton/profiler/hooks/instrumentation.py", line 263, in _populate_host_buffer
+    if function and self.metadata_path[function]:
+                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 672353584
+exit=1

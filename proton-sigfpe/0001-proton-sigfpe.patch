@@ -1,0 +1,132 @@
+From 34b1f179e6ff9084a05fb212fe64a29fec67e945 Mon Sep 17 00:00:00 2001
+From: Azamat Ryskulbekov <54107853+llmaza@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 11:33:31 +0000
+Subject: [PATCH] [PROTON] Fix SIGFPE for a kernel without scopes launched
+ after a scoped kernel
+
+The launcher calls the profile allocator only for kernels with profile
+scratch memory, so InstrumentationHook.buffer kept the previous scoped
+kernel's buffer. A later launch of a kernel without pl.scope passed that
+stale buffer to exit_instrumented_op, and getParserConfig divided the
+buffer size by the kernel's profile_scratch_size of 0, killing the
+process with SIGFPE. With enable_host_buffer the stale buffer was also
+copied into the scope-less kernel's host buffer.
+
+- InstrumentationHook.exit: clear self.buffer after each launch.
+- exitInstrumentedOp: return early for kernels with no profile scratch
+  memory, and raise a clear error for a function without metadata, both
+  before any profiler state changes.
+- getParserConfig: raise instead of dividing by a zero scratch size.
+- Add test_scoped_then_unscoped, with and without the host buffer.
+---
+ .../InstrumentationProfiler.cpp               | 14 ++++++
+ .../proton/proton/hooks/instrumentation.py    |  4 ++
+ .../proton/test/test_instrumentation.py       | 45 +++++++++++++++++++
+ 3 files changed, 63 insertions(+)
+
+diff --git a/third_party/proton/csrc/lib/Profiler/Instrumentation/InstrumentationProfiler.cpp b/third_party/proton/csrc/lib/Profiler/Instrumentation/InstrumentationProfiler.cpp
+index 38b518abc5..75d95c0649 100644
+--- a/third_party/proton/csrc/lib/Profiler/Instrumentation/InstrumentationProfiler.cpp
++++ b/third_party/proton/csrc/lib/Profiler/Instrumentation/InstrumentationProfiler.cpp
+@@ -123,6 +123,10 @@ InstrumentationProfiler::getParserConfig(uint64_t functionId,
+     throw makeInvalidArgument("Only warp granularity is supported for now");
+   }
+   config->totalUnits = functionMetadata.at(functionId).getNumWarps();
++  if (config->scratchMemSize == 0) {
++    throw makeInvalidArgument("Function " + std::to_string(functionId) +
++                              " has no profile scratch memory");
++  }
+   config->numBlocks = bufferSize / config->scratchMemSize;
+   config->uidVec = getUnitIdVector(modeOptions, config->totalUnits);
+ 
+@@ -212,6 +216,16 @@ void InstrumentationProfiler::exitInstrumentedOp(uint64_t streamId,
+   if (!buffer || !hostBuffer)
+     return;
+ 
++  // Check the function before touching any profiler state. Kernels without
++  // proton scopes have no profile scratch memory, so there is nothing to parse.
++  auto metadataIt = functionMetadata.find(functionId);
++  if (metadataIt == functionMetadata.end()) {
++    throw makeRuntimeError("No instrumentation metadata for function " +
++                           std::to_string(functionId));
++  }
++  if (metadataIt->second.getScratchMemorySize() == 0)
++    return;
++
+   void *device = runtime->getDevice();
+   void *&priorityStream = deviceStreams[device];
+   if (!priorityStream) {
+diff --git a/third_party/proton/proton/hooks/instrumentation.py b/third_party/proton/proton/hooks/instrumentation.py
+index 22abae7eca..ccafa036ba 100644
+--- a/third_party/proton/proton/hooks/instrumentation.py
++++ b/third_party/proton/proton/hooks/instrumentation.py
+@@ -255,6 +255,10 @@ class InstrumentationHook(Hook):
+         if InstrumentationHook.enable_host_buffer:
+             self._populate_host_buffer(func)
+ 
++        # The profiling allocator only runs for kernels with profile scratch memory.
++        # Drop this launch's buffer so a later kernel without scopes does not see it.
++        self.buffer = None
++
+     def _populate_host_buffer(self, function: Any) -> None:
+         if function and self.metadata_path[function]:
+             import torch
+diff --git a/third_party/proton/test/test_instrumentation.py b/third_party/proton/test/test_instrumentation.py
+index 4fb25951fa..7b9046fe0a 100644
+--- a/third_party/proton/test/test_instrumentation.py
++++ b/third_party/proton/test/test_instrumentation.py
+@@ -494,6 +494,51 @@ def test_no_scope_zero_scratch(device, tmp_path: pathlib.Path):
+         assert proton.hooks.InstrumentationHook.host_buffer is not None
+ 
+ 
++@pytest.mark.parametrize("enable_host_buffer", [False, True])
++def test_scoped_then_unscoped(device, tmp_path: pathlib.Path, enable_host_buffer):
++    # A kernel without `pl.scope` launched after a scoped kernel in the same session
++    # used to receive the scoped kernel's profiling buffer and crash with SIGFPE
++    # (zero profile scratch size) in InstrumentationProfiler::getParserConfig.
++
++    @triton.jit
++    def scoped_kernel(x_ptr, BLOCK_SIZE: tl.constexpr):
++        with pl.scope("scoped"):
++            offsets = tl.arange(0, BLOCK_SIZE)
++            tl.store(x_ptr + offsets, tl.load(x_ptr + offsets) + 1)
++
++    @triton.jit
++    def unscoped_kernel(x_ptr, BLOCK_SIZE: tl.constexpr):
++        offsets = tl.arange(0, BLOCK_SIZE)
++        tl.store(x_ptr + offsets, tl.load(x_ptr + offsets) + 2)
++
++    x = torch.zeros(256, device=device)
++    temp_file = tmp_path / "test_scoped_then_unscoped.chrome_trace"
++    order = ["scoped", "unscoped", "unscoped", "scoped", "unscoped", "scoped"]
++    proton.hooks.InstrumentationHook.enable_host_buffer = enable_host_buffer
++    proton.start(str(temp_file.with_suffix("")), backend="instrumentation", data="trace")
++    try:
++        for kernel in order:
++            if kernel == "scoped":
++                scoped_kernel[(1, )](x, BLOCK_SIZE=256, num_warps=1)
++            else:
++                unscoped_kernel[(1, )](x, BLOCK_SIZE=256, num_warps=1)
++                if enable_host_buffer:
++                    # payload_size (header word 4) must not describe the previous kernel's buffer
++                    header = proton.hooks.InstrumentationHook.host_buffer[:20].view(torch.int32)
++                    assert header[4].item() == 0
++    finally:
++        proton.finalize()
++        proton.hooks.InstrumentationHook.enable_host_buffer = False
++
++    assert torch.all(x == 9)
++    with open(temp_file, "rb") as f:
++        events = json.load(f)["traceEvents"]
++    scoped = [e for e in events if e.get("name") == "scoped"]
++    assert len(scoped) == order.count("scoped")
++    assert all(e["cat"] == "scoped_kernel" for e in scoped)
++    assert not any(e.get("cat") == "unscoped_kernel" for e in events)
++
++
+ @pytest.mark.parametrize("hook", ["triton", None])
+ def test_tree(device, tmp_path: pathlib.Path, hook):
+ 
+-- 
+2.43.0
+

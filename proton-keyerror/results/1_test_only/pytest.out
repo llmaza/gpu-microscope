@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <triton>
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.3
+collecting ... collected 34 items / 33 deselected / 1 selected
+
+third_party/proton/test/test_instrumentation.py::test_host_buffer_kernel_from_earlier_session FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_host_buffer_kernel_from_earlier_session _________________
+third_party/proton/test/test_instrumentation.py:700: in test_host_buffer_kernel_from_earlier_session
+    foo[(1, )](x, BLOCK_SIZE=256, num_warps=1)
+python/triton/runtime/jit.py:377: in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/runtime/jit.py:797: in run
+    kernel.run(grid_0, grid_1, grid_2, stream, kernel.function, kernel.packed_metadata, launch_metadata,
+python/triton/backends/nvidia/driver.py:369: in __call__
+    self.launch(gridX, gridY, gridZ, stream, function, self.launch_cooperative_grid, self.launch_pdl,
+python/triton/knobs.py:433: in __call__
+    call(*args, **kwargs)
+python/triton/profiler/hooks/hook.py:61: in exit
+    hook.exit(metadata)
+python/triton/profiler/hooks/instrumentation.py:256: in exit
+    self._populate_host_buffer(func)
+python/triton/profiler/hooks/instrumentation.py:259: in _populate_host_buffer
+    if function and self.metadata_path[function]:
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 842554832
+=========================== short test summary info ============================
+FAILED third_party/proton/test/test_instrumentation.py::test_host_buffer_kernel_from_earlier_session
+======================= 1 failed, 33 deselected in 3.72s =======================
+pytest exit=1

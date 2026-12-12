@@ -1,0 +1,2 @@
+{"scopeless_with_buffer": "returned", "unknown_function": "RuntimeError: [PROTON] No instrumentation metadata for function 57005", "x": 12.0, "scoped_events": 2, "unscoped_events": 0, "active_count": 0, "pass": false}
+exit=1

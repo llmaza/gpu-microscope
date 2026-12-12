@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <triton>
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.3
+collecting ... collected 35 items / 33 deselected / 2 selected
+
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False] PASSED [ 50%]
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False]
+PASSED third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[True]
+======================= 2 passed, 33 deselected in 3.64s =======================
+pytest exit=0

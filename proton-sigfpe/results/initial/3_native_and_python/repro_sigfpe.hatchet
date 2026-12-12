@@ -1,0 +1,48 @@
+
+[
+    {
+        "children": [
+            {
+                "children": [
+                    {
+                        "children": [],
+                        "frame": {
+                            "name": "s",
+                            "type": "function"
+                        },
+                        "metrics": {
+                            "cycles": 1604,
+                            "device_id": "0",
+                            "device_type": "1",
+                            "normalized_cycles": 401.0
+                        }
+                    }
+                ],
+                "frame": {
+                    "name": "scoped",
+                    "type": "function"
+                },
+                "metrics": {}
+            }
+        ],
+        "frame": {
+            "name": "ROOT",
+            "type": "function"
+        },
+        "metrics": {
+            "cycles": 0,
+            "normalized_cycles": 0
+        }
+    },
+    {
+        "CUDA": {
+            "0": {
+                "arch": "120",
+                "bus_width": 256,
+                "clock_rate": 2407000,
+                "memory_clock_rate": 14001000,
+                "num_sms": 82
+            }
+        }
+    }
+]

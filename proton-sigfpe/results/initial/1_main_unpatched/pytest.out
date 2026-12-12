@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <triton>
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.3
+collecting ... collected 35 items / 33 deselected / 2 selected
+
+third_party/proton/test/test_instrumentation.py::test_scoped_then_unscoped[False] Fatal Python error: Floating point exception
+
+Current thread 0x00007463ab04f080 (most recent call first):
+  File "<triton>/python/triton/profiler/hooks/instrumentation.py", line 253 in exit
+  File "<triton>/python/triton/profiler/hooks/hook.py", line 61 in exit
+  File "<triton>/python/triton/knobs.py", line 433 in __call__
+  File "<triton>/python/triton/backends/nvidia/driver.py", line 369 in __call__
+  File "<triton>/python/triton/runtime/jit.py", line 797 in run
+  File "<triton>/python/triton/runtime/jit.py", line 377 in <lambda>
+  File "<triton>/third_party/proton/test/test_instrumentation.py", line 524 in test_scoped_then_unscoped
+  File "<venv>/lib/python3.12/site-packages/_pytest/python.py", line 187 in pytest_pyfunc_call
+  File "<venv>/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "<venv>/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "<venv>/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "<venv>/lib/python3.12/site-packages/_pytest/python.py", line 1798 in runtest
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "<venv>/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "<venv>/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "<venv>/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 361 in from_call
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "<venv>/lib/python3.12/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "<venv>/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "<venv>/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "<venv>/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "<venv>/lib/python3.12/site-packages/_pytest/main.py", line 411 in pytest_runtestloop
+  File "<venv>/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "<venv>/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "<venv>/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "<venv>/lib/python3.12/site-packages/_pytest/main.py", line 387 in _main
+  File "<venv>/lib/python3.12/site-packages/_pytest/main.py", line 333 in wrap_session
+  File "<venv>/lib/python3.12/site-packages/_pytest/main.py", line 380 in pytest_cmdline_main
+  File "<venv>/lib/python3.12/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "<venv>/lib/python3.12/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "<venv>/lib/python3.12/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "<venv>/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262 in _main
+  File "<venv>/lib/python3.12/site-packages/_pytest/config/__init__.py", line 286 in _console_main
+  File "<venv>/lib/python3.12/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, cuda_utils (total: 23)
+timeout: the monitored command dumped core
+pytest exit=136

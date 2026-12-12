@@ -1,0 +1,13 @@
+Fatal Python error: Floating point exception
+
+Current thread 0x00007a8a789a4080 (most recent call first):
+  File "<triton>/python/triton/profiler/hooks/instrumentation.py", line 253 in exit
+  File "<triton>/python/triton/profiler/hooks/hook.py", line 61 in exit
+  File "<triton>/python/triton/knobs.py", line 433 in __call__
+  File "<triton>/python/triton/backends/nvidia/driver.py", line 369 in __call__
+  File "<triton>/python/triton/runtime/jit.py", line 797 in run
+  File "<triton>/python/triton/runtime/jit.py", line 377 in <lambda>
+  File "<work>/upstream/proton-clock/repro/sigfpe/repro_sigfpe.py", line 32 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda_utils (total: 14)
+timeout: the monitored command dumped core

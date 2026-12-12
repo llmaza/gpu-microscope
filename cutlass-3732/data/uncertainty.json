@@ -1,0 +1,239 @@
+{
+ "ops": {
+  "kind::f8f6f4.m16n8k32.f16.e4m3.e4m3.f16": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2825,
+     2837,
+     2838
+    ],
+    "sustained": [
+     2801,
+     2812,
+     2813
+    ]
+   },
+   "latency_max": 32.0923,
+   "latency_min": 32.0908,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498241,
+   "peak_mean": 0.2498229,
+   "peak_min": 0.2498218,
+   "peak_rel_range_pct": 0.0009,
+   "peak_sd": 7e-07
+  },
+  "kind::f8f6f4.m16n8k32.f32.e4m3.e4m3.f32": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2827,
+     2835,
+     2838
+    ],
+    "sustained": [
+     2795,
+     2809,
+     2812
+    ]
+   },
+   "latency_max": 32.0923,
+   "latency_min": 32.0913,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.249821,
+   "peak_mean": 0.2498194,
+   "peak_min": 0.2498179,
+   "peak_rel_range_pct": 0.0012,
+   "peak_sd": 8.8e-07
+  },
+  "kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.f32.e4m3.e4m3.f32.ue8m0": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2818,
+     2830,
+     2837
+    ],
+    "sustained": [
+     2804,
+     2813,
+     2815
+    ]
+   },
+   "latency_max": 32.093,
+   "latency_min": 32.0916,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2478917,
+   "peak_mean": 0.2478815,
+   "peak_min": 0.2477989,
+   "peak_rel_range_pct": 0.0374,
+   "peak_sd": 2.307e-05
+  },
+  "m16n8k16.f16.f16.f16.f16": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2836,
+     2838,
+     2847
+    ],
+    "sustained": [
+     2784,
+     2784,
+     2786
+    ]
+   },
+   "latency_max": 32.0933,
+   "latency_min": 32.0908,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498455,
+   "peak_mean": 0.249829,
+   "peak_min": 0.2498214,
+   "peak_rel_range_pct": 0.0096,
+   "peak_sd": 1.013e-05
+  },
+  "m16n8k16.f32.bf16.bf16.f32": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2835,
+     2837,
+     2839
+    ],
+    "sustained": [
+     2805,
+     2812,
+     2816
+    ]
+   },
+   "latency_max": 32.0928,
+   "latency_min": 32.0911,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498204,
+   "peak_mean": 0.2498193,
+   "peak_min": 0.2498179,
+   "peak_rel_range_pct": 0.001,
+   "peak_sd": 7.6e-07
+  },
+  "m16n8k16.f32.f16.f16.f32": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2835,
+     2845,
+     2850
+    ],
+    "sustained": [
+     2783,
+     2784,
+     2786
+    ]
+   },
+   "latency_max": 32.0925,
+   "latency_min": 32.0903,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498214,
+   "peak_mean": 0.2498196,
+   "peak_min": 0.2498182,
+   "peak_rel_range_pct": 0.0013,
+   "peak_sd": 8e-07
+  },
+  "m16n8k32.f16.e4m3.e4m3.f16": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2826,
+     2836,
+     2838
+    ],
+    "sustained": [
+     2805,
+     2813,
+     2815
+    ]
+   },
+   "latency_max": 32.0928,
+   "latency_min": 32.0913,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498221,
+   "peak_mean": 0.2498214,
+   "peak_min": 0.2498206,
+   "peak_rel_range_pct": 0.0006,
+   "peak_sd": 4.3e-07
+  },
+  "m16n8k32.f32.e4m3.e4m3.f32": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2821,
+     2831,
+     2837
+    ],
+    "sustained": [
+     2800,
+     2812,
+     2814
+    ]
+   },
+   "latency_max": 32.0925,
+   "latency_min": 32.0908,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498205,
+   "peak_mean": 0.2498192,
+   "peak_min": 0.2498173,
+   "peak_rel_range_pct": 0.0013,
+   "peak_sd": 1.01e-06
+  },
+  "m16n8k32.s32.s8.s8.s32": {
+   "inkernel_mhz_by_condition": {
+    "burst": [
+     2825,
+     2836,
+     2838
+    ],
+    "sustained": [
+     2814,
+     2815,
+     2816
+    ]
+   },
+   "latency_max": 30.0928,
+   "latency_min": 30.0906,
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_max": 0.2498216,
+   "peak_mean": 0.2498204,
+   "peak_min": 0.2498191,
+   "peak_rel_range_pct": 0.001,
+   "peak_sd": 7.3e-07
+  }
+ },
+ "runs": {
+  "mma_burst1.jsonl": {
+   "clock_event_reasons_seen": [],
+   "condition": "burst",
+   "n_tel_over_100W": 0,
+   "nvml_sm_mhz_median_over_100W": null,
+   "power_w_range": null
+  },
+  "mma_burst2.jsonl": {
+   "clock_event_reasons_seen": [],
+   "condition": "burst",
+   "n_tel_over_100W": 0,
+   "nvml_sm_mhz_median_over_100W": null,
+   "power_w_range": null
+  },
+  "mma_sustained.jsonl": {
+   "clock_event_reasons_seen": [
+    "0x0"
+   ],
+   "condition": "sustained",
+   "n_tel_over_100W": 587,
+   "nvml_sm_mhz_median_over_100W": 2782,
+   "power_w_range": [
+    128.2,
+    160.2
+   ]
+  }
+ }
+}

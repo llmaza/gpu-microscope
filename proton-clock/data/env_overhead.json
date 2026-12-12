@@ -1,0 +1,34 @@
+{
+ "argv": [
+  "upstream/proton-clock/repro/proton_clock_repro.py",
+  "--part",
+  "overhead",
+  "--reps",
+  "20",
+  "--out",
+  "results/proton_repro/confirm_v3"
+ ],
+ "python": "3.12.3",
+ "triton": "3.9.0",
+ "torch": "2.8.0+cu128",
+ "torch_cuda": "12.8",
+ "device": "NVIDIA RTX PRO 4500 Blackwell",
+ "cc": [
+  12,
+  0
+ ],
+ "sms": 82,
+ "smi": {
+  "pstate": "P5",
+  "clocks.sm": "397",
+  "clocks.mem": "810",
+  "power.draw": "15.03",
+  "temperature.gpu": "36",
+  "clocks_event_reasons.active": "0x0000000000000000"
+ },
+ "env": {
+  "TRITON_DEFAULT_FP_FUSION": "1",
+  "CUDA_MODULE_LOADING": "LAZY"
+ },
+ "driver": "595.112.07"
+}

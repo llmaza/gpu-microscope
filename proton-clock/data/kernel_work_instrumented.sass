@@ -1,0 +1,345 @@
+
+	code for sm_120
+	.target	sm_120
+
+		Function : work_kernel
+	.headerflags	@"EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+        /*0000*/                   LDC R1, c[0x0][0x37c]                                        ?trans1;           /* 0x0000df00ff017b82 */
+                                                                                                                   /* 0x000fe20000000800 */
+        /*0010*/                   LDCU UR8, c[0x0][0x370]                     &wr=0x0          ?trans7;           /* 0x00006e00ff0877ac */
+                                                                                                                   /* 0x000e2e0008000800 */
+        /*0020*/                   S2UR UR5, SR_CTAID.Z                        &wr=0x1          ?trans1;           /* 0x00000000000579c3 */
+                                                                                                                   /* 0x000e620000002700 */
+        /*0030*/                   S2R R6, SR_CTAID.X                          &wr=0x0          ?trans1;           /* 0x0000000000067919 */
+                                                                                                                   /* 0x000e220000002500 */
+        /*0040*/                   HFMA2 R9, -RZ, RZ, 0, 0                                      ?trans1;           /* 0x00000000ff097431 */
+                                                                                                                   /* 0x000fe200000001ff */
+        /*0050*/                   MOV R7, RZ                                                   ?trans1;           /* 0x000000ff00077202 */
+                                                                                                                   /* 0x000fe20000000f00 */
+        /*0060*/                   LDCU UR9, c[0x0][0x390]                     &wr=0x2          ?trans1;           /* 0x00007200ff0977ac */
+                                                                                                                   /* 0x000ea20008000800 */
+        /*0070*/                   S2R R20, SR_TID.X                           &wr=0x3          ?trans1;           /* 0x0000000000147919 */
+                                                                                                                   /* 0x000ee20000002100 */
+        /*0080*/                   BSSY.RECONVERGENT B0, 0x260                                  ?trans2;           /* 0x000001d000007945 */
+                                                                                                                   /* 0x000fe40003800200 */
+        /*0090*/                   LDC R8, c[0x0][0x374]                       &wr=0x1          ?trans1;           /* 0x0000dd00ff087b82 */
+                                                                                                                   /* 0x000e620000000800 */
+        /*00a0*/                   LDCU.64 UR6, c[0x0][0x358]                  &wr=0x4          ?trans7;           /* 0x00006b00ff0677ac */
+                                                                                                                   /* 0x000f2e0008000a00 */
+        /*00b0*/                   S2UR UR4, SR_CTAID.Y                        &wr=0x5          ?trans1;           /* 0x00000000000479c3 */
+                                                                                                                   /* 0x000f620000002600 */
+        /*00c0*/                   MOV R16, UR9                                &req={2}         ?WAIT7_END_GROUP;  /* 0x0000000900107c02 */
+                                                                                                                   /* 0x004fce0008000f00 */
+        /*00d0*/                   LDC.64 R10, c[0x0][0x3a8]                   &wr=0x2          ?trans1;           /* 0x0000ea00ff0a7b82 */
+                                                                                                                   /* 0x000ea20000000a00 */
+        /*00e0*/                   IMAD R8, R8, UR5, RZ                        &req={1}         ?trans1;           /* 0x0000000508087c24 */
+                                                                                                                   /* 0x002fe2000f8e02ff */
+        /*00f0*/                   UMOV UR5, URZ                                                ?WAIT4_END_GROUP;  /* 0x000000ff00057c82 */
+                                                                                                                   /* 0x000fc80008000000 */
+        /*0100*/                   IADD.64 R2, R8, UR4                         &req={5}         ?WAIT6_END_GROUP;  /* 0x0000000408027c35 */
+                                                                                                                   /* 0x020fcc000f8e0200 */
+        /*0110*/                   IMAD.WIDE.U32 R4, R2, UR8, R6               &req={0}         ?WAIT4_END_GROUP;  /* 0x0000000802047c25 */
+                                                                                                                   /* 0x001fc8000f8e0006 */
+        /*0120*/                   IMAD R3, R3, UR8, RZ                                         ?WAIT5_END_GROUP;  /* 0x0000000803037c24 */
+                                                                                                                   /* 0x000fca000f8e02ff */
+        /*0130*/                   IADD R0, R5, R3                                              ?trans1;           /* 0x0000000305007235 */
+                                                                                                                   /* 0x000fe200078e0000 */
+        /*0140*/                   IMAD.WIDE.U32 R4, R4, 0x880, R10            &req={2}         ?WAIT4_END_GROUP;  /* 0x0000088004047825 */
+                                                                                                                   /* 0x004fc800078e000a */
+        /*0150*/                   IMAD R3, R0, 0x880, RZ                                       ?trans1;           /* 0x0000088000037824 */
+                                                                                                                   /* 0x000fe200078e02ff */
+        /*0160*/                   LOP3.LUT P1, R0, R20, 0x1f, RZ, 0xc0, !PT   &req={3}         ?trans1;           /* 0x0000001f14007812 */
+                                                                                                                   /* 0x008fe2000782c0ff */
+        /*0170*/                   MOV R2, R4                                                   ?WAIT3_END_GROUP;  /* 0x0000000400027202 */
+                                                                                                                   /* 0x000fc60000000f00 */
+        /*0180*/                   IADD R3, R5, R3                                              ?WAIT9_END_GROUP;  /* 0x0000000305037235 */
+                                                                                                                   /* 0x000fd200078e0000 */
+        /*0190*/               @P1 BRA 0x240                                                    ?trans5;           /* 0x0000000000281947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*01a0*/                   S2R R11, SR_VIRTUALSMID                     &wr=0x0          ?trans1;           /* 0x00000000000b7919 */
+                                                                                                                   /* 0x000e220000004300 */
+        /*01b0*/                   IADD R9, R8, UR4                                             ?trans1;           /* 0x0000000408097c35 */
+                                                                                                                   /* 0x000fe2000f8e0000 */
+        /*01c0*/                   MOV R13, 0xdeadbeef                                          ?WAIT4_END_GROUP;  /* 0xdeadbeef000d7802 */
+                                                                                                                   /* 0x000fc80000000f00 */
+        /*01d0*/                   IMAD R9, R9, UR8, R6                                         ?trans1;           /* 0x0000000809097c24 */
+                                                                                                                   /* 0x000fe2000f8e0206 */
+        /*01e0*/                   STG.E desc[UR6][R2.64], R13                 &req={4}         ?trans4;           /* 0x0000000d02007986 */
+                                                                                                                   /* 0x010fe8000c101906 */
+        /*01f0*/                   STG.E desc[UR6][R2.64+0x4], R9              &rd=0x1          ?trans4;           /* 0x0000040902007986 */
+                                                                                                                   /* 0x0003e8000c101906 */
+        /*0200*/                   STG.E desc[UR6][R2.64+0x8], R11             &req={0} &rd=0x0 ?trans1;           /* 0x0000080b02007986 */
+                                                                                                                   /* 0x0011e2000c101906 */
+        /*0210*/                   CS2R R8, SR_GLOBALTIMERLO                   &req={1}         ?WAIT5_END_GROUP;  /* 0x0000000000087805 */
+                                                                                                                   /* 0x002fca0000015200 */
+        /*0220*/                   STG.E desc[UR6][R2.64+0x10], R8             &rd=0x0          ?trans4;           /* 0x0000100802007986 */
+                                                                                                                   /* 0x0001e8000c101906 */
+        /*0230*/                   STG.E desc[UR6][R2.64+0x14], R9             &rd=0x0          ?trans2;           /* 0x0000140902007986 */
+                                                                                                                   /* 0x0001e4000c101906 */
+        /*0240*/                   NOP                                                          ?trans1;           /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fe20000000000 */
+        /*0250*/                   BSYNC.RECONVERGENT B0                       &req={4}         ?trans5;           /* 0x0000000000007941 */
+                                                                                                                   /* 0x010fea0003800200 */
+        /*0260*/                   IMAD.HI.U32 R8, R6, -0x6db6db6d, RZ         &req={0}         ?trans1;           /* 0x9249249306087827 */
+                                                                                                                   /* 0x001fe200078e00ff */
+        /*0270*/                   ISETP.NE.U32.AND P2, PT, R0, RZ, PT                          ?WAIT4_END_GROUP;  /* 0x000000ff0000720c */
+                                                                                                                   /* 0x000fc80003f45070 */
+        /*0280*/                   SHF.R.U32.HI R9, RZ, 0x2, R8                                 ?WAIT5_END_GROUP;  /* 0x00000002ff097819 */
+                                                                                                                   /* 0x000fca0000011608 */
+        /*0290*/                   IMAD R9, R9, -0x7, R6                                        ?WAIT5_END_GROUP;  /* 0xfffffff909097824 */
+                                                                                                                   /* 0x000fca00078e0206 */
+        /*02a0*/                   I2FP.F32.U32 R21, R9                                         ?trans1;           /* 0x0000000900157245 */
+                                                                                                                   /* 0x000fe20000201000 */
+        /*02b0*/                   CS2R R12, SR_GLOBALTIMERLO                                   ?trans1;           /* 0x00000000000c7805 */
+                                                                                                                   /* 0x000fe20000015200 */
+        /*02c0*/                   CS2R R14, SR_CLOCKLO                                         ?trans1;           /* 0x00000000000e7805 */
+                                                                                                                   /* 0x000fe20000015000 */
+        /*02d0*/                   CS2R.32 R9, SR_CLOCKLO                                       ?trans1;           /* 0x0000000000097805 */
+                                                                                                                   /* 0x000fe20000005000 */
+        /*02e0*/                   CS2R.32 R8, SR_CLOCKHI                                       ?trans1;           /* 0x0000000000087805 */
+                                                                                                                   /* 0x000fe20000005100 */
+        /*02f0*/                   S2UR UR5, SR_CgaCtaId                       &wr=0x0          ?trans1;           /* 0x00000000000579c3 */
+                                                                                                                   /* 0x000e220000008800 */
+        /*0300*/                   UMOV UR4, 0x400                                              ?WAIT3_END_GROUP;  /* 0x0000040000047882 */
+                                                                                                                   /* 0x000fc60000000000 */
+        /*0310*/                   LOP3.LUT R8, R8, 0x7ff, RZ, 0xc0, !PT                        ?trans1;           /* 0x000007ff08087812 */
+                                                                                                                   /* 0x000fe200078ec0ff */
+        /*0320*/                   ULEA UR4, UR5, UR4, 0x18                    &req={0}         ?trans1;           /* 0x0000000405047291 */
+                                                                                                                   /* 0x001fe2000f8ec0ff */
+        /*0330*/                   LDCU UR5, c[0x0][0x390]                     &wr=0x0          ?trans8;           /* 0x00007200ff0577ac */
+                                                                                                                   /* 0x000e300008000800 */
+        /*0340*/              @!P2 STS.64 [UR4], R8                            &rd=0x1          ?trans1;           /* 0x00000008ff00a988 */
+                                                                                                                   /* 0x0003e20008000a04 */
+        /*0350*/                   UISETP.GE.AND UP0, UPT, UR5, 0x1, UPT       &req={0}         ?WAIT9_END_GROUP;  /* 0x000000010500788c */
+                                                                                                                   /* 0x001fd2000bf06270 */
+        /*0360*/                   BRA.U !UP0, 0x570                                            ?trans5;           /* 0x0000000108807547 */
+                                                                                                                   /* 0x000fea000b800000 */
+        /*0370*/                   ISETP.GT.U32.AND P0, PT, R16, RZ, PT                         ?WAIT13_END_GROUP; /* 0x000000ff1000720c */
+                                                                                                                   /* 0x000fda0003f04070 */
+        /*0380*/              @!P0 LDC R8, c[0x0][0x394]                       &req={1} &wr=0x0 ?trans1;           /* 0x0000e500ff088b82 */
+                                                                                                                   /* 0x002e220000000800 */
+        /*0390*/              @!P0 IADD R16, R16, -0x1                                          ?WAIT5_END_GROUP;  /* 0xffffffff10108835 */
+                                                                                                                   /* 0x000fca00078e0000 */
+        /*03a0*/                   ISETP.GT.AND P3, PT, R16, 0x3, PT                            ?trans2;           /* 0x000000031000780c */
+                                                                                                                   /* 0x000fe40003f64270 */
+        /*03b0*/              @!P0 LDC R10, c[0x0][0x398]                      &wr=0x0          ?trans2;           /* 0x0000e600ff0a8b82 */
+                                                                                                                   /* 0x000e240000000800 */
+        /*03c0*/              @!P0 FFMA R21, R21, R8, R10                      &req={0}         ?WAIT9_END_GROUP;  /* 0x0000000815158223 */
+                                                                                                                   /* 0x001fd2000000000a */
+        /*03d0*/              @!P3 BRA 0x480                                                    ?trans5;           /* 0x000000000028b947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*03e0*/                   LDC R8, c[0x0][0x394]                       &wr=0x0          ?trans1;           /* 0x0000e500ff087b82 */
+                                                                                                                   /* 0x000e220000000800 */
+        /*03f0*/                   PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x80                      ?WAIT7_END_GROUP;  /* 0x000000000080781c */
+                                                                                                                   /* 0x000fce0003f0e170 */
+        /*0400*/                   LDC R10, c[0x0][0x398]                      &wr=0x1          ?trans6;           /* 0x0000e600ff0a7b82 */
+                                                                                                                   /* 0x000e6c0000000800 */
+        /*0410*/                   IADD R16, R16, -0x4                                          ?trans1;           /* 0xfffffffc10107835 */
+                                                                                                                   /* 0x000fe200078e0000 */
+        /*0420*/                   FFMA R21, R21, R8, R10                      &req={1,0}       ?WAIT4_END_GROUP;  /* 0x0000000815157223 */
+                                                                                                                   /* 0x003fc8000000000a */
+        /*0430*/                   ISETP.GT.AND P3, PT, R16, 0x3, PT                            ?trans1;           /* 0x000000031000780c */
+                                                                                                                   /* 0x000fe20003f64270 */
+        /*0440*/                   FFMA R21, R21, R8, R10                                       ?WAIT4_END_GROUP;  /* 0x0000000815157223 */
+                                                                                                                   /* 0x000fc8000000000a */
+        /*0450*/                   FFMA R21, R21, R8, R10                                       ?WAIT4_END_GROUP;  /* 0x0000000815157223 */
+                                                                                                                   /* 0x000fc8000000000a */
+        /*0460*/                   FFMA R21, R21, R8, R10                                       ?WAIT4_END_GROUP;  /* 0x0000000815157223 */
+                                                                                                                   /* 0x000fc8000000000a */
+        /*0470*/               @P3 BRA 0x410                                                    ?trans5;           /* 0xfffffffc00e43947 */
+                                                                                                                   /* 0x000fea000383ffff */
+        /*0480*/                   ISETP.GT.AND P3, PT, R16, 0x1, PT                            ?WAIT13_END_GROUP; /* 0x000000011000780c */
+                                                                                                                   /* 0x000fda0003f64270 */
+        /*0490*/               @P3 LDC R8, c[0x0][0x394]                       &wr=0x0          ?trans1;           /* 0x0000e500ff083b82 */
+                                                                                                                   /* 0x000e220000000800 */
+        /*04a0*/               @P3 PLOP3.LUT P0, PT, PT, PT, PT, 0x8, 0x80                      ?trans1;           /* 0x000000000080381c */
+                                                                                                                   /* 0x000fe20003f0e170 */
+        /*04b0*/               @P3 IADD R16, R16, -0x2                                          ?WAIT6_END_GROUP;  /* 0xfffffffe10103835 */
+                                                                                                                   /* 0x000fcc00078e0000 */
+        /*04c0*/               @P3 LDC R10, c[0x0][0x398]                      &wr=0x0          ?trans1;           /* 0x0000e600ff0a3b82 */
+                                                                                                                   /* 0x000e220000000800 */
+        /*04d0*/                   ISETP.NE.U32.OR P0, PT, R16, RZ, P0                          ?trans1;           /* 0x000000ff1000720c */
+                                                                                                                   /* 0x000fe20000705470 */
+        /*04e0*/               @P3 FFMA R9, R21, R8, R10                       &req={0}         ?WAIT4_END_GROUP;  /* 0x0000000815093223 */
+                                                                                                                   /* 0x001fc8000000000a */
+        /*04f0*/               @P3 FFMA R21, R9, R8, R10                                        ?WAIT8_END_GROUP;  /* 0x0000000809153223 */
+                                                                                                                   /* 0x000fd0000000000a */
+        /*0500*/              @!P0 BRA 0x570                                                    ?trans5;           /* 0x0000000000188947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0510*/                   LDC R8, c[0x0][0x394]                       &wr=0x0          ?trans8;           /* 0x0000e500ff087b82 */
+                                                                                                                   /* 0x000e300000000800 */
+        /*0520*/                   LDC R10, c[0x0][0x398]                      &wr=0x1          ?trans2;           /* 0x0000e600ff0a7b82 */
+                                                                                                                   /* 0x000e640000000800 */
+        /*0530*/                   IADD R16, R16, -0x1                                          ?trans1;           /* 0xffffffff10107835 */
+                                                                                                                   /* 0x000fe200078e0000 */
+        /*0540*/                   FFMA R21, R21, R8, R10                      &req={1,0}       ?WAIT4_END_GROUP;  /* 0x0000000815157223 */
+                                                                                                                   /* 0x003fc8000000000a */
+        /*0550*/                   ISETP.NE.U32.AND P0, PT, R16, RZ, PT                         ?WAIT13_END_GROUP; /* 0x000000ff1000720c */
+                                                                                                                   /* 0x000fda0003f05070 */
+        /*0560*/               @P0 BRA 0x530                                                    ?trans5;           /* 0xfffffffc00f00947 */
+                                                                                                                   /* 0x000fea000383ffff */
+        /*0570*/                   CS2R.32 R9, SR_CLOCKLO                      &req={1}         ?trans1;           /* 0x0000000000097805 */
+                                                                                                                   /* 0x002fe20000005000 */
+        /*0580*/                   CS2R.32 R8, SR_CLOCKHI                                       ?WAIT5_END_GROUP;  /* 0x0000000000087805 */
+                                                                                                                   /* 0x000fca0000005100 */
+        /*0590*/                   LOP3.LUT R8, R8, 0x7ff, RZ, 0xc0, !PT                        ?WAIT4_END_GROUP;  /* 0x000007ff08087812 */
+                                                                                                                   /* 0x000fc800078ec0ff */
+        /*05a0*/                   LOP3.LUT R8, R8, 0x80000000, RZ, 0xfc, !PT                   ?WAIT5_END_GROUP;  /* 0x8000000008087812 */
+                                                                                                                   /* 0x000fca00078efcff */
+        /*05b0*/              @!P2 STS.64 [UR4+0x8], R8                        &rd=0x0          ?trans1;           /* 0x00000808ff00a988 */
+                                                                                                                   /* 0x0001e20008000a04 */
+        /*05c0*/                   CS2R R16, SR_CLOCKLO                                         ?trans1;           /* 0x0000000000107805 */
+                                                                                                                   /* 0x000fe20000015000 */
+        /*05d0*/                   CS2R R18, SR_GLOBALTIMERLO                                   ?trans1;           /* 0x0000000000127805 */
+                                                                                                                   /* 0x000fe20000015200 */
+        /*05e0*/                   LDCU.128 UR8, c[0x0][0x380]                 &wr=0x1          ?trans1;           /* 0x00007000ff0877ac */
+                                                                                                                   /* 0x000e620008000c00 */
+        /*05f0*/                   IMAD.SHL.U32 R7, R6.reuse, 0x20, RZ                          ?trans1;           /* 0x0000002006077824 */
+                                                                                                                   /* 0x040fe200078e00ff */
+        /*0600*/                   S2UR UR5, SR_VIRTUALSMID                    &wr=0x2          ?trans1;           /* 0x00000000000579c3 */
+                                                                                                                   /* 0x000ea20000004300 */
+        /*0610*/                   IMAD.SHL.U32 R8, R6, 0x80, RZ               &req={0}         ?trans1;           /* 0x0000008006087824 */
+                                                                                                                   /* 0x001fe200078e00ff */
+        /*0620*/                   BSSY.RECONVERGENT B0, 0x720                                  ?trans1;           /* 0x000000f000007945 */
+                                                                                                                   /* 0x000fe20003800200 */
+        /*0630*/                   IMAD.HI R9, R7, 0x4, RZ                                      ?WAIT4_END_GROUP;  /* 0x0000000407097827 */
+                                                                                                                   /* 0x000fc800078e02ff */
+        /*0640*/                   IMAD.SHL.U32 R10, R0.reuse, 0x4, RZ                          ?trans2;           /* 0x00000004000a7824 */
+                                                                                                                   /* 0x040fe400078e00ff */
+        /*0650*/                   IMAD.HI.U32 R11, R0, 0x4, RZ                                 ?WAIT4_END_GROUP;  /* 0x00000004000b7827 */
+                                                                                                                   /* 0x000fc800078e00ff */
+        /*0660*/                   IMAD R7, R6.reuse, 0x5, RZ                                   ?trans2;           /* 0x0000000506077824 */
+                                                                                                                   /* 0x040fe400078e02ff */
+        /*0670*/                   IMAD R6, R6, 0x28, RZ                                        ?trans1;           /* 0x0000002806067824 */
+                                                                                                                   /* 0x000fe200078e02ff */
+        /*0680*/                   IADD.64 R8, R8, UR8                         &req={1}         ?trans2;           /* 0x0000000808087c35 */
+                                                                                                                   /* 0x002fe4000f8e0200 */
+        /*0690*/                   IMAD.HI R7, R7, 0x8, RZ                                      ?trans2;           /* 0x0000000807077827 */
+                                                                                                                   /* 0x000fe400078e02ff */
+        /*06a0*/                   IADD.64 R8, R8, R10                                          ?WAIT3_END_GROUP;  /* 0x0000000a08087235 */
+                                                                                                                   /* 0x000fc600078e0200 */
+        /*06b0*/                   IADD.64 R6, R6, UR10                                         ?WAIT3_END_GROUP;  /* 0x0000000a06067c35 */
+                                                                                                                   /* 0x000fc6000f8e0200 */
+        /*06c0*/                   STG.E desc[UR6][R8.64], R21                 &rd=0x0          ?trans1;           /* 0x0000001508007986 */
+                                                                                                                   /* 0x0001e2000c101906 */
+        /*06d0*/               @P2 BRA 0x700                                                    ?trans5;           /* 0x0000000000082947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*06e0*/                   STG.E.64 desc[UR6][R6.64], R14              &rd=0x1          ?trans4;           /* 0x0000000e06007986 */
+                                                                                                                   /* 0x0003e8000c101b06 */
+        /*06f0*/                   STG.E.64 desc[UR6][R6.64+0x8], R16          &rd=0x1          ?trans2;           /* 0x0000081006007986 */
+                                                                                                                   /* 0x0003e4000c101b06 */
+        /*0700*/                   NOP                                                          ?trans1;           /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fe20000000000 */
+        /*0710*/                   BSYNC.RECONVERGENT B0                       &req={2}         ?trans5;           /* 0x0000000000007941 */
+                                                                                                                   /* 0x004fea0003800200 */
+        /*0720*/                   BSSY.RECONVERGENT B0, 0x780                                  ?trans4;           /* 0x0000005000007945 */
+                                                                                                                   /* 0x000fe80003800200 */
+        /*0730*/               @P2 BRA 0x760                                                    ?trans5;           /* 0x0000000000082947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0740*/                   STG.E.64 desc[UR6][R6.64+0x10], R12         &rd=0x2          ?trans4;           /* 0x0000100c06007986 */
+                                                                                                                   /* 0x0005e8000c101b06 */
+        /*0750*/              @!P2 STG.E.64 desc[UR6][R6.64+0x18], R18         &rd=0x2          ?trans2;           /* 0x000018120600a986 */
+                                                                                                                   /* 0x0005e4000c101b06 */
+        /*0760*/                   NOP                                                          ?trans1;           /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fe20000000000 */
+        /*0770*/                   BSYNC.RECONVERGENT B0                                        ?trans5;           /* 0x0000000000007941 */
+                                                                                                                   /* 0x000fea0003800200 */
+        /*0780*/                   USHF.R.S32.HI UR8, URZ, 0x1f, UR5                            ?trans2;           /* 0x0000001fff087899 */
+                                                                                                                   /* 0x000fe40008011405 */
+        /*0790*/                   MOV R8, UR5                                 &req={0}         ?trans1;           /* 0x0000000500087c02 */
+                                                                                                                   /* 0x001fe20008000f00 */
+        /*07a0*/                   BSSY.RECONVERGENT B0, 0x8f0                                  ?trans4;           /* 0x0000014000007945 */
+                                                                                                                   /* 0x000fe80003800200 */
+        /*07b0*/                   BSSY.RELIABLE B1, 0x8b0                                      ?trans1;           /* 0x000000f000017945 */
+                                                                                                                   /* 0x000fe20003800100 */
+        /*07c0*/                   MOV R9, UR8                                                  ?WAIT5_END_GROUP;  /* 0x0000000800097c02 */
+                                                                                                                   /* 0x000fca0008000f00 */
+        /*07d0*/              @!P2 STG.E.64 desc[UR6][R6.64+0x20], R8          &rd=0x0          ?trans1;           /* 0x000020080600a986 */
+                                                                                                                   /* 0x0001e2000c101b06 */
+        /*07e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0                                  ?trans1;           /* 0x0000000000007b1d */
+                                                                                                                   /* 0x000fe20000010000 */
+        /*07f0*/                   ISETP.NE.U32.AND P2, PT, R20, RZ, PT                         ?WAIT13_END_GROUP; /* 0x000000ff1400720c */
+                                                                                                                   /* 0x000fda0003f45070 */
+        /*0800*/              @!P2 BRA 0x840                                                    ?trans5;           /* 0x00000000000ca947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0810*/               @P1 BREAK.RELIABLE B1                                            ?trans5;           /* 0x0000000000011942 */
+                                                                                                                   /* 0x000fea0003800100 */
+        /*0820*/               @P1 BRA 0x8d0                                                    ?trans5;           /* 0x0000000000281947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0830*/                   BRA 0x890                                                    ?trans5;           /* 0x0000000000147947 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0840*/                   HFMA2 R7, -RZ, RZ, 0, 0.0001220703125       &req={2,1,0}     ?WAIT5_END_GROUP;  /* 0x00000800ff077431 */
+                                                                                                                   /* 0x007fca00000001ff */
+        /*0850*/                   STG.E desc[UR6][R2.64+0xc], R7              &rd=0x0          ?trans2;           /* 0x00000c0702007986 */
+                                                                                                                   /* 0x0001e4000c101906 */
+        /*0860*/                   CS2R R6, SR_GLOBALTIMERLO                   &req={0}         ?WAIT5_END_GROUP;  /* 0x0000000000067805 */
+                                                                                                                   /* 0x001fca0000015200 */
+        /*0870*/                   STG.E desc[UR6][R2.64+0x18], R6             &rd=0x0          ?trans4;           /* 0x0000180602007986 */
+                                                                                                                   /* 0x0001e8000c101906 */
+        /*0880*/                   STG.E desc[UR6][R2.64+0x1c], R7             &rd=0x0          ?trans2;           /* 0x00001c0702007986 */
+                                                                                                                   /* 0x0001e4000c101906 */
+        /*0890*/                   NOP                                                          ?trans1;           /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fe20000000000 */
+        /*08a0*/                   BSYNC.RELIABLE B1                                            ?trans5;           /* 0x0000000000017941 */
+                                                                                                                   /* 0x000fea0003800100 */
+        /*08b0*/                   MOV R7, 0x4                                 &req={2,1,0}     ?WAIT5_END_GROUP;  /* 0x0000000400077802 */
+                                                                                                                   /* 0x007fca0000000f00 */
+        /*08c0*/                   STG.E desc[UR6][R2.64+0x28], R7             &rd=0x3          ?trans2;           /* 0x0000280702007986 */
+                                                                                                                   /* 0x0007e4000c101906 */
+        /*08d0*/                   NOP                                                          ?trans1;           /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fe20000000000 */
+        /*08e0*/                   BSYNC.RECONVERGENT B0                                        ?trans5;           /* 0x0000000000007941 */
+                                                                                                                   /* 0x000fea0003800200 */
+        /*08f0*/                   WARPSYNC.ALL                                                 ?trans5;           /* 0x0000000000007948 */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0900*/                   LOP3.LUT P0, RZ, R20, 0x1e, RZ, 0xc0, !PT                    ?WAIT13_END_GROUP; /* 0x0000001e14ff7812 */
+                                                                                                                   /* 0x000fda000780c0ff */
+        /*0910*/               @P0 EXIT                                                         ?trans5;           /* 0x000000000000094d */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*0920*/                   LEA R6, R0.reuse, UR4, 0x3                  &req={2,1,0}     ?trans1;           /* 0x0000000400067c11 */
+                                                                                                                   /* 0x047fe2000f8e18ff */
+        /*0930*/                   IMAD.SHL.U32 R5, R0.reuse, 0x2, RZ                           ?trans2;           /* 0x0000000200057824 */
+                                                                                                                   /* 0x040fe400078e00ff */
+        /*0940*/                   IMAD.HI.U32 R0, R0, 0x2, RZ                                  ?WAIT3_END_GROUP;  /* 0x0000000200007827 */
+                                                                                                                   /* 0x000fc600078e00ff */
+        /*0950*/                   LDS.64 R6, [R6]                             &req={3} &wr=0x0 ?trans1;           /* 0x0000000006067984 */
+                                                                                                                   /* 0x008e220000000a00 */
+        /*0960*/                   LEA R4, P0, R5, R4, 0x2                                      ?WAIT4_END_GROUP;  /* 0x0000000405047211 */
+                                                                                                                   /* 0x000fc800078010ff */
+        /*0970*/                   LEA.HI.X R5, R5, R3, R0, 0x2, P0                             ?WAIT5_END_GROUP;  /* 0x0000000305057211 */
+                                                                                                                   /* 0x000fca00000f1400 */
+        /*0980*/                   STG.E desc[UR6][R4.64+0x2c], R6             &req={0} &rd=0x0 ?trans4;           /* 0x00002c0604007986 */
+                                                                                                                   /* 0x0011e8000c101906 */
+        /*0990*/                   STG.E desc[UR6][R4.64+0x30], R7             &rd=0x1          ?trans1;           /* 0x0000300704007986 */
+                                                                                                                   /* 0x0003e2000c101906 */
+        /*09a0*/               @P2 EXIT                                                         ?trans5;           /* 0x000000000000294d */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*09b0*/                   CS2R R4, SR_GLOBALTIMERLO                   &req={1,0}       ?WAIT5_END_GROUP;  /* 0x0000000000047805 */
+                                                                                                                   /* 0x003fca0000015200 */
+        /*09c0*/                   STG.E desc[UR6][R2.64+0x20], R4                              ?trans4;           /* 0x0000200402007986 */
+                                                                                                                   /* 0x000fe8000c101906 */
+        /*09d0*/                   STG.E desc[UR6][R2.64+0x24], R5                              ?trans1;           /* 0x0000240502007986 */
+                                                                                                                   /* 0x000fe2000c101906 */
+        /*09e0*/                   EXIT                                                         ?trans5;           /* 0x000000000000794d */
+                                                                                                                   /* 0x000fea0003800000 */
+        /*09f0*/                   BRA 0x9f0;                                                                      /* 0xfffffffc00fc7947 */
+                                                                                                                   /* 0x000fc0000383ffff */
+        /*0a00*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a10*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a20*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a30*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a40*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a50*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a60*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+        /*0a70*/                   NOP;                                                                            /* 0x0000000000007918 */
+                                                                                                                   /* 0x000fc00000000000 */
+		..........
+
+

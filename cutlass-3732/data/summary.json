@@ -1,0 +1,504 @@
+{
+ "device": {
+  "cc": "12.0",
+  "cuda_driver": 13020,
+  "cuda_runtime": 12080,
+  "global_mem": 33687470080,
+  "l2_bytes": 67108864,
+  "max_threads_per_sm": 1536,
+  "name": "NVIDIA RTX PRO 4500 Blackwell",
+  "rated_clock_khz": 2407000,
+  "regs_per_sm": 65536,
+  "smem_optin_per_block": 101376,
+  "smem_per_sm": 102400,
+  "sms": 82
+ },
+ "nvml": {
+  "driver": "595.112.07",
+  "max_mem_mhz": 14001,
+  "max_sm_mhz": 3090,
+  "name": "NVIDIA RTX PRO 4500 Blackwell",
+  "nvml": true,
+  "power_limit_mw": 200000
+ },
+ "ops": {
+  "kind::f8f6f4.m16n8k32.f16.e4m3.e4m3.f16": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2046.5,
+   "dense_tflops_at_rated_clock": 403.9,
+   "dense_tflops_by_condition": {
+    "burst": 476.0,
+    "sustained": 472.0
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2497,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0414,
+    "w1c4": 0.0498,
+    "w1c8": 0.0555,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1109,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2218,
+    "w8c1": 0.2475,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2837.0,
+    "sustained": 2812.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "QMMA.16832.F16.E4M3.E4M3"
+  },
+  "kind::f8f6f4.m16n8k32.f32.e4m3.e4m3.f32": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2046.5,
+   "dense_tflops_at_rated_clock": 403.9,
+   "dense_tflops_by_condition": {
+    "burst": 475.8,
+    "sustained": 471.3
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0414,
+    "w1c4": 0.0498,
+    "w1c8": 0.0562,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1125,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2249,
+    "w8c1": 0.2476,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2835.0,
+    "sustained": 2809.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "QMMA.16832.F32.E4M3.E4M3"
+  },
+  "kind::mxf8f6f4.block_scale.scale_vec::1X.m16n8k32.f32.e4m3.e4m3.f32.ue8m0": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2030.7,
+   "dense_tflops_at_rated_clock": 400.8,
+   "dense_tflops_by_condition": {
+    "burst": 471.3,
+    "sustained": 468.4
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2439,
+    "w16c8": 0.2479,
+    "w1c1": 0.031,
+    "w1c2": 0.0414,
+    "w1c4": 0.0469,
+    "w1c8": 0.0536,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0938,
+    "w2c8": 0.1072,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1876,
+    "w4c8": 0.2144,
+    "w8c1": 0.2475,
+    "w8c2": 0.2488,
+    "w8c4": 0.2456,
+    "w8c8": 0.2478
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2830.0,
+    "sustained": 2813.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2479,
+   "mma_per_clk_per_sm_range": [
+    0.2478,
+    0.2479
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "QMMA.SF.16832.F32.E4M3.E4M3.E8"
+  },
+  "m16n8k16.f16.f16.f16.f16": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 1023.3,
+   "dense_tflops_at_rated_clock": 202.0,
+   "dense_tflops_by_condition": {
+    "burst": 238.1,
+    "sustained": 233.6
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0415,
+    "w1c4": 0.0498,
+    "w1c8": 0.0555,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1109,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2218,
+    "w8c1": 0.2475,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2838.0,
+    "sustained": 2784.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "HMMA.16816.F16"
+  },
+  "m16n8k16.f32.bf16.bf16.f32": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 1023.3,
+   "dense_tflops_at_rated_clock": 202.0,
+   "dense_tflops_by_condition": {
+    "burst": 238.1,
+    "sustained": 235.9
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0415,
+    "w1c4": 0.0498,
+    "w1c8": 0.0562,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1125,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2249,
+    "w8c1": 0.2476,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2837.0,
+    "sustained": 2812.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "HMMA.16816.F32.BF16"
+  },
+  "m16n8k16.f32.f16.f16.f32": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 1023.3,
+   "dense_tflops_at_rated_clock": 202.0,
+   "dense_tflops_by_condition": {
+    "burst": 238.7,
+    "sustained": 233.6
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0415,
+    "w1c4": 0.0498,
+    "w1c8": 0.0562,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1125,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2249,
+    "w8c1": 0.2476,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2845.0,
+    "sustained": 2784.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "HMMA.16816.F32"
+  },
+  "m16n8k32.f16.e4m3.e4m3.f16": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2046.5,
+   "dense_tflops_at_rated_clock": 403.9,
+   "dense_tflops_by_condition": {
+    "burst": 475.9,
+    "sustained": 472.1
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0414,
+    "w1c4": 0.0498,
+    "w1c8": 0.0555,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1109,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2218,
+    "w8c1": 0.2475,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2836.0,
+    "sustained": 2813.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "QMMA.16832.F16.E4M3.E4M3"
+  },
+  "m16n8k32.f32.e4m3.e4m3.f32": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2046.5,
+   "dense_tflops_at_rated_clock": 403.9,
+   "dense_tflops_by_condition": {
+    "burst": 475.0,
+    "sustained": 472.0
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2455,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.031,
+    "w1c2": 0.0414,
+    "w1c4": 0.0498,
+    "w1c8": 0.0562,
+    "w2c1": 0.062,
+    "w2c2": 0.0829,
+    "w2c4": 0.0997,
+    "w2c8": 0.1125,
+    "w4c1": 0.1239,
+    "w4c2": 0.1657,
+    "w4c4": 0.1993,
+    "w4c8": 0.2249,
+    "w8c1": 0.2476,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2831.0,
+    "sustained": 2812.0
+   },
+   "latency_cycles_median": 32.09,
+   "latency_cycles_range": [
+    32.09,
+    32.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "QMMA.16832.F32.E4M3.E4M3"
+  },
+  "m16n8k32.s32.s8.s8.s32": {
+   "correct_all_runs": true,
+   "dense_flop_per_clk_per_sm": 2046.5,
+   "dense_tflops_at_rated_clock": 403.9,
+   "dense_tflops_by_condition": {
+    "burst": 475.9,
+    "sustained": 472.4
+   },
+   "distinct_sms": [
+    82
+   ],
+   "grid_median": {
+    "w16c1": 0.2464,
+    "w16c2": 0.2493,
+    "w16c4": 0.2496,
+    "w16c8": 0.2498,
+    "w1c1": 0.0331,
+    "w1c2": 0.0432,
+    "w1c4": 0.0511,
+    "w1c8": 0.057,
+    "w2c1": 0.0661,
+    "w2c2": 0.0865,
+    "w2c4": 0.1022,
+    "w2c8": 0.1141,
+    "w4c1": 0.1321,
+    "w4c2": 0.1729,
+    "w4c4": 0.2044,
+    "w4c8": 0.2281,
+    "w8c1": 0.2476,
+    "w8c2": 0.2488,
+    "w8c4": 0.2494,
+    "w8c8": 0.2497
+   },
+   "inkernel_clock_mhz_median_by_condition": {
+    "burst": 2836.0,
+    "sustained": 2815.0
+   },
+   "latency_cycles_median": 30.09,
+   "latency_cycles_range": [
+    30.09,
+    30.09
+   ],
+   "mma_per_clk_per_sm_median": 0.2498,
+   "mma_per_clk_per_sm_range": [
+    0.2498,
+    0.2498
+   ],
+   "n_latency": 15,
+   "n_peak": 15,
+   "peak_config": "16 warps x 8 chains, 1 block per SM",
+   "sass": "IMMA.16832.S8.S8"
+  }
+ },
+ "ratios": {
+  "fp16_f32acc_over_f16acc": 1.0,
+  "fp8_f32acc_over_f16acc": 1.0,
+  "fp8_f32acc_plain_over_blockscaled": 1.0077
+ },
+ "raw": {
+  "mma_burst1.jsonl": "f1f5aa5c9da04b5d3d515b891c9ea74a2f8ddc037326e7b2db8e43b8192d8ce0",
+  "mma_burst2.jsonl": "879aaa17e9bbb92b793431f1d7884fcd7f3d273ac0a2ec469b1d4fe0069487a9",
+  "mma_sustained.jsonl": "1bdae05788cb554345b8be6c94280e77739dd3bbab49087314f63bd17a1b78da"
+ }
+}

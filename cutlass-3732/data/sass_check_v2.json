@@ -1,0 +1,863 @@
+{
+ "n_kernels": 45,
+ "n_fail": 0,
+ "kernels": {
+  "loop<BF16F32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<BF16F32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<BF16F32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<BF16F32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "loop<E4M3F16,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 8,
+   "accumulators": [
+    12
+   ]
+  },
+  "loop<E4M3F16,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    12,
+    14
+   ]
+  },
+  "loop<E4M3F16,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    10,
+    12,
+    16,
+    18
+   ]
+  },
+  "loop<E4M3F16,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ]
+  },
+  "loop<E4M3F32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<E4M3F32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<E4M3F32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<E4M3F32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "loop<F16F16,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 8,
+   "accumulators": [
+    12
+   ]
+  },
+  "loop<F16F16,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    12,
+    14
+   ]
+  },
+  "loop<F16F16,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    10,
+    12,
+    16,
+    18
+   ]
+  },
+  "loop<F16F16,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ]
+  },
+  "loop<F16F32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<F16F32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<F16F32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<F16F32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "loop<KindE4M3F16,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 8,
+   "accumulators": [
+    12
+   ]
+  },
+  "loop<KindE4M3F16,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    12,
+    14
+   ]
+  },
+  "loop<KindE4M3F16,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    10,
+    12,
+    16,
+    18
+   ]
+  },
+  "loop<KindE4M3F16,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ]
+  },
+  "loop<KindE4M3F32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<KindE4M3F32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<KindE4M3F32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<KindE4M3F32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "loop<MxE4M3F32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 10,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<MxE4M3F32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 12,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<MxE4M3F32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 1,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "MOV": 1,
+    "NOP": 4
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<MxE4M3F32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 1,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "MOV": 1,
+    "NOP": 8,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "loop<S8S32,1>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 1,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1
+   },
+   "timed_region_outside_loop": 9,
+   "accumulators": [
+    4
+   ]
+  },
+  "loop<S8S32,2>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 2,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 1
+   },
+   "timed_region_outside_loop": 11,
+   "accumulators": [
+    4,
+    8
+   ]
+  },
+  "loop<S8S32,4>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 4,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2R",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "IADD3": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 3
+   },
+   "timed_region_outside_loop": 15,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "loop<S8S32,8>": {
+   "pass": true,
+   "errors": [],
+   "mma_per_iter": 8,
+   "mx_scale_mov_in_loop_body": 0,
+   "clock_read": [
+    "CS2UR",
+    "CS2R"
+   ],
+   "other_per_iter": {
+    "BRA": 1,
+    "ISETP.NE.AND": 1,
+    "NOP": 7,
+    "UIADD3": 1
+   },
+   "timed_region_outside_loop": 24,
+   "accumulators": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+   ]
+  },
+  "once<BF16F32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<E4M3F16>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<E4M3F32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<F16F16>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<F16F32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<KindE4M3F16>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<KindE4M3F32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<MxE4M3F32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  },
+  "once<S8S32>": {
+   "pass": true,
+   "errors": [],
+   "mma": 1
+  }
+ }
+}

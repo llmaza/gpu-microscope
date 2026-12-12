@@ -1,0 +1,270 @@
+.....................s.s..F..................................s.......... [ 46%]
+.....ssss........................FFFFFFFFFFFFFFFFFFFsFFFFFFFFsF......... [ 92%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+______________________________ test_exec[pytest] _______________________________
+third_party/proton/test/test_cmd.py:110: in test_exec
+    subprocess.check_call(["proton", "-n", name, "pytest", "-k", "test_main", helper_file], env=env,
+/usr/lib/python3.12/subprocess.py:413: in check_call
+    raise CalledProcessError(retcode, cmd)
+E   subprocess.CalledProcessError: Command '['proton', '-n', '/tmp/pytest-of-root/pytest-36/test_exec_pytest_0/test_exec', 'pytest', '-k', 'test_main', '<triton>/third_party/proton/test/helper.py']' returned non-zero exit status 1.
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/local/bin/proton", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<triton>/python/triton/profiler/proton.py", line 85, in main
+    run_profiling(args, target_args)
+  File "<triton>/python/triton/profiler/proton.py", line 77, in run_profiling
+    exitcode = do_setup_and_execute(target_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<triton>/python/triton/profiler/proton.py", line 66, in do_setup_and_execute
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+_______________________________ test_pcsampling ________________________________
+third_party/proton/test/test_profile.py:1142: in test_pcsampling
+    x = torch.ones((1024, ), device=device, dtype=torch.float32)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: [PROTON] Failed to execute cuptiPCSamplingStart with error 26
+_______________________________ test_deactivate ________________________________
+third_party/proton/test/test_profile.py:1167: in test_deactivate
+    session_id = proton.start(str(temp_file.with_suffix("")), hook="triton")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+____________________________ test_multiple_sessions ____________________________
+third_party/proton/test/test_profile.py:1185: in test_multiple_sessions
+    session_id0 = proton.start(str(temp_file0.with_suffix("")))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_______________ test_multiple_sessions_cudagraph_metric_kernels ________________
+third_party/proton/test/test_profile.py:1242: in test_multiple_sessions_cudagraph_metric_kernels
+    session_id0 = proton.start(str(temp_file0.with_suffix("")), context="shadow", hook="triton")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+__________________________________ test_trace __________________________________
+third_party/proton/test/test_profile.py:1318: in test_trace
+    proton.start(str(temp_file.with_suffix("")), data="trace")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________ test_trace_flexible_metrics_scope_ranges ___________________
+third_party/proton/test/test_profile.py:1361: in test_trace_flexible_metrics_scope_ranges
+    proton.start(str(temp_file.with_suffix("")), data="trace")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_________________ test_trace_flexible_metrics_no_kernel_anchor _________________
+third_party/proton/test/test_profile.py:1425: in test_trace_flexible_metrics_no_kernel_anchor
+    proton.start(str(temp_file.with_suffix("")), data="trace")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________ test_trace_cudagraph_graph_scope_ranges ____________________
+third_party/proton/test/test_profile.py:1469: in test_trace_cudagraph_graph_scope_ranges
+    proton.start(str(temp_file.with_suffix("")), data="trace", context="shadow")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________________ test_multi_stream[tree] ____________________________
+third_party/proton/test/test_profile.py:1565: in test_multi_stream
+    proton.start(str(temp_file.with_suffix("")), **start_kwargs)
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________________ test_multi_stream[trace] ___________________________
+third_party/proton/test/test_profile.py:1565: in test_multi_stream
+    proton.start(str(temp_file.with_suffix("")), **start_kwargs)
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_________________________ test_scope_multiple_threads __________________________
+third_party/proton/test/test_profile.py:1599: in test_scope_multiple_threads
+    proton.start(str(temp_file.with_suffix("")))
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+________________________ test_nvtx_range_push_pop[None] ________________________
+third_party/proton/test/test_profile.py:1636: in test_nvtx_range_push_pop
+    proton.start(str(temp_file.with_suffix("")))
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+________________________ test_nvtx_range_push_pop[True] ________________________
+third_party/proton/test/test_profile.py:1636: in test_nvtx_range_push_pop
+    proton.start(str(temp_file.with_suffix("")))
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_______________________ test_nvtx_range_push_pop[False] ________________________
+third_party/proton/test/test_profile.py:1636: in test_nvtx_range_push_pop
+    proton.start(str(temp_file.with_suffix("")))
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+__________________________ test_tensor_metrics_scope ___________________________
+third_party/proton/test/test_profile.py:1672: in test_tensor_metrics_scope
+    proton.start(str(temp_file.with_suffix("")))
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________________ test_tensor_metrics_hook ___________________________
+third_party/proton/test/test_profile.py:1715: in test_tensor_metrics_hook
+    proton.start(str(temp_file.with_suffix("")), hook="triton")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+______________________ test_tensor_metrics_cudagraph_hook ______________________
+third_party/proton/test/test_profile.py:1759: in test_tensor_metrics_cudagraph_hook
+    session = proton.start(str(temp_file.with_suffix("")), context="shadow", hook="triton")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+________________________ test_tensor_metrics_cudagraph _________________________
+third_party/proton/test/test_profile.py:1822: in test_tensor_metrics_cudagraph
+    proton.start(str(temp_file.with_suffix("")), context="shadow", hook="triton")
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________ test_tensor_metrics_cudagraph_deactivate ___________________
+third_party/proton/test/test_profile.py:1896: in test_tensor_metrics_cudagraph_deactivate
+    session = proton.start(str(temp_file.with_suffix("")), context="shadow", hook="triton")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+________________ test_periodic_flushing[hatchet_msgpack-262144] ________________
+third_party/proton/test/test_profile.py:2032: in test_periodic_flushing
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_______________ test_periodic_flushing[hatchet_msgpack-67108864] _______________
+third_party/proton/test/test_profile.py:2032: in test_periodic_flushing
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+____________________ test_periodic_flushing[hatchet-262144] ____________________
+third_party/proton/test/test_profile.py:2032: in test_periodic_flushing
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________________ test_periodic_flushing[hatchet-67108864] ___________________
+third_party/proton/test/test_profile.py:2032: in test_periodic_flushing
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+___________ test_periodic_flushing_cudagraph[hatchet_msgpack-262144] ___________
+third_party/proton/test/test_profile.py:2069: in test_periodic_flushing_cudagraph
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}",
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+__________ test_periodic_flushing_cudagraph[hatchet_msgpack-67108864] __________
+third_party/proton/test/test_profile.py:2069: in test_periodic_flushing_cudagraph
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}",
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+_______________ test_periodic_flushing_cudagraph[hatchet-262144] _______________
+third_party/proton/test/test_profile.py:2069: in test_periodic_flushing_cudagraph
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}",
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+______________ test_periodic_flushing_cudagraph[hatchet-67108864] ______________
+third_party/proton/test/test_profile.py:2069: in test_periodic_flushing_cudagraph
+    session = proton.start(str(temp_file.with_suffix("")), mode=f"periodic_flushing:format={data_format}",
+python/triton/profiler/profile.py:119: in start
+    session = libproton.start(name, context, data, backend, mode_str)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: [PROTON] Cannot add a session with the same profiler but a different mode than existing sessions
+__________________________________ test_help ___________________________________
+third_party/proton/test/test_viewer.py:18: in test_help
+    subprocess.check_call(["proton-viewer", "-h"], env=clean_rocprofiler_env(), stdout=subprocess.DEVNULL)
+/usr/lib/python3.12/subprocess.py:413: in check_call
+    raise CalledProcessError(retcode, cmd)
+E   subprocess.CalledProcessError: Command '['proton-viewer', '-h']' returned non-zero exit status 1.
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/local/bin/proton-viewer", line 3, in <module>
+    from triton.profiler.viewer import main
+  File "<triton>/python/triton/profiler/viewer.py", line 4, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+=========================== short test summary info ============================
+FAILED third_party/proton/test/test_cmd.py::test_exec[pytest] - subprocess.Ca...
+FAILED third_party/proton/test/test_profile.py::test_pcsampling - RuntimeErro...
+FAILED third_party/proton/test/test_profile.py::test_deactivate - ValueError:...
+FAILED third_party/proton/test/test_profile.py::test_multiple_sessions - Valu...
+FAILED third_party/proton/test/test_profile.py::test_multiple_sessions_cudagraph_metric_kernels
+FAILED third_party/proton/test/test_profile.py::test_trace - ValueError: [PRO...
+FAILED third_party/proton/test/test_profile.py::test_trace_flexible_metrics_scope_ranges
+FAILED third_party/proton/test/test_profile.py::test_trace_flexible_metrics_no_kernel_anchor
+FAILED third_party/proton/test/test_profile.py::test_trace_cudagraph_graph_scope_ranges
+FAILED third_party/proton/test/test_profile.py::test_multi_stream[tree] - Val...
+FAILED third_party/proton/test/test_profile.py::test_multi_stream[trace] - Va...
+FAILED third_party/proton/test/test_profile.py::test_scope_multiple_threads
+FAILED third_party/proton/test/test_profile.py::test_nvtx_range_push_pop[None]
+FAILED third_party/proton/test/test_profile.py::test_nvtx_range_push_pop[True]
+FAILED third_party/proton/test/test_profile.py::test_nvtx_range_push_pop[False]
+FAILED third_party/proton/test/test_profile.py::test_tensor_metrics_scope - V...
+FAILED third_party/proton/test/test_profile.py::test_tensor_metrics_hook - Va...
+FAILED third_party/proton/test/test_profile.py::test_tensor_metrics_cudagraph_hook
+FAILED third_party/proton/test/test_profile.py::test_tensor_metrics_cudagraph
+FAILED third_party/proton/test/test_profile.py::test_tensor_metrics_cudagraph_deactivate
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing[hatchet_msgpack-262144]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing[hatchet_msgpack-67108864]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing[hatchet-262144]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing[hatchet-67108864]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing_cudagraph[hatchet_msgpack-262144]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing_cudagraph[hatchet_msgpack-67108864]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing_cudagraph[hatchet-262144]
+FAILED third_party/proton/test/test_profile.py::test_periodic_flushing_cudagraph[hatchet-67108864]
+FAILED third_party/proton/test/test_viewer.py::test_help - subprocess.CalledP...
+SKIPPED [1] third_party/proton/test/test_cmd.py:21: Requires ROCm installed via TheRock wheels
+SKIPPED [1] third_party/proton/test/test_cmd.py:93: Requires a HIP PyTorch build
+SKIPPED [1] third_party/proton/test/test_instrumentation.py:1324: CTAs is unsupported for these cards
+SKIPPED [2] third_party/proton/test/test_profile.py:47: ROCprofiler is only available on HIP
+SKIPPED [2] third_party/proton/test/test_profile.py:95: ROCprofiler is only available on HIP
+SKIPPED [1] third_party/proton/test/test_profile.py:1939: Requires at least two CUDA devices
+SKIPPED [1] third_party/proton/test/test_profile.py:2141: HW trace is only supported on Blackwell GPUs
+29 failed, 117 passed, 9 skipped in 32.72s

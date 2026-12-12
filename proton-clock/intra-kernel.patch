@@ -1,0 +1,63 @@
+diff --git a/third_party/proton/docs/intra-kernel.md b/third_party/proton/docs/intra-kernel.md
+index a55c6c9..7a6d99e 100644
+--- a/third_party/proton/docs/intra-kernel.md
++++ b/third_party/proton/docs/intra-kernel.md
+@@ -132,6 +132,49 @@ TTGIR.
+ - **Threadblock start times**: Measured in nanoseconds using global timing.
+ - **Chrome trace format**: Assumes 1GHz GPU frequency for consistent time units.
+ 
++#### Units in the Chrome trace
++
++Scope timestamps come from the per-SM cycle counter, so Proton records cycles.
++The Chrome trace format defines `ts` and `dur` in microseconds. Proton writes
++`cycles / 1000` to those fields, which equals microseconds only when the SM
++clock runs at exactly 1 GHz. Each event records this assumption as
++`args["Frequency (MHz)"]` (currently `1000`). This is intentional: cycles are
++the precise quantity, and conversion to time depends on the clock.
++
++- A slice shown as `dur` microseconds lasted `dur * 1000` cycles. At an SM
++  clock of `f_MHz` its wall-clock duration is `dur * 1000 / f_MHz`
++  microseconds. For example, at 2500 MHz a slice shown as 10 us took 4 us.
++- CTA start offsets come from the global timer (nanoseconds); positions inside
++  a CTA are in cycles. Above 1 GHz, CTAs therefore look longer relative to the
++  gaps between CTA starts, and CTAs that ran one after another on the same SM
++  can appear to overlap. Below 1 GHz they look shorter.
++- `Init Time (ns)`, `Post Final Time (ns)` and `Finalization Time (ns)` in
++  `args` are global-timer nanoseconds and are not scaled. Use them for
++  wall-clock CTA timing.
++- The hatchet `cycles` and `normalized_cycles` metrics are raw cycle counts.
++
++To convert durations to wall-clock time, lock the SM clock (for example
++`nvidia-smi --lock-gpu-clocks=<f>,<f>`, which needs administrator rights) or
++measure it during the run, then rescale:
++
++```python
++import json
++
++f_mhz = 2500.0  # locked or measured SM clock
++with open("trace.chrome_trace") as f:
++    trace = json.load(f)
++for e in trace["traceEvents"]:
++    if "dur" in e:
++        e["dur"] *= 1000.0 / f_mhz
++with open("trace_scaled.chrome_trace", "w") as f:
++    json.dump(trace, f)
++```
++
++This rescales durations only, and only as accurately as one `f_mhz` describes
++the run: without locked clocks the SM clock can change between and during
++kernels. `ts` values combine global-timer nanoseconds with cycles, so one
++factor cannot correct them.
++
+ ### Circular Buffer System
+ 
+ - **Backend storage**: Uses a circular buffer for runtime profiling on each CTA.
+@@ -151,7 +194,7 @@ TTGIR.
+ 
+ | Option | Description | Use Case |
+ |--------|-------------|----------|
+-| `clock32` | Records events in 32-bit clock format for lower overhead | Normal kernels under roughly 4 seconds at 1GHz |
++| `clock32` | Records events in 32-bit clock format for lower overhead | Kernels shorter than 2^32 cycles (about 4.3 s at 1 GHz, 1.5 s at 2.85 GHz) |
+ | `time_shift` | Deducts constant profiling overhead from timeline trace | Mitigate Proton runtime overhead for cleaner traces |
+ | `sched_stores` | Provides more cycle-accurate operation latency measurement | Accurate single operation latency measure |
+ | `sched_barriers` | Constrains AMD instruction scheduling within proton scopes | AMD GPU profiling |

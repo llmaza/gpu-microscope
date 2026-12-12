@@ -1,0 +1,9 @@
+triton base: bc04fcf55a05acbc9497efdbbea4a7c16e1e17aa (2026-12-11T20:29:59-05:00)
+build: uv pip install -e . --no-build-isolation, MAX_JOBS=48, RelWithDebInfo-style default (TritonRelBuildWithAsserts)
+cmake version 3.28.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+pybind11 3.1.0 nanobind 2.10.2
+llvm-18f9e623-ubuntu-x64
+cudart cuobjdump cupti cupti-blackwell nvcc nvcc-crt nvdisasm 
+libproton.so unpatched sha256 a6f93049bd5d2457... (built twice, identical); patched 654cd5cad2db5d2e... (built twice, identical)
+build log: 5 cc1plus jobs killed during the first full build (likely memory pressure at 48 jobs); the build completed with exit 0 and all tests ran on its output
