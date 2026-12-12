@@ -7,8 +7,8 @@ contributions. Each folder works on its own, with its own README, data, scripts,
 
 | Folder | Upstream | Status |
 |---|---|---|
-| [`cutlass-3732/`](cutlass-3732/) | Data point on [NVIDIA/cutlass#3732](https://github.com/NVIDIA/cutlass/issues/3732): FP8 `mma.sync` rates, plain vs block-scaled | comment posted; issue open |
-| [`proton-clock/`](proton-clock/) | Data on [triton-lang/triton#9660](https://github.com/triton-lang/triton/pull/9660): Proton trace units vs physical time | comment and docs PR posted; open |
+| [`cutlass-3732/`](cutlass-3732/) | Data point on [NVIDIA/cutlass#3732](https://github.com/NVIDIA/cutlass/issues/3732): FP8 `mma.sync` rates, plain vs block-scaled | [comment](https://github.com/NVIDIA/cutlass/issues/3732#issuecomment-7650993281) posted; issue open |
+| [`proton-clock/`](proton-clock/) | Data on [triton-lang/triton#9660](https://github.com/triton-lang/triton/pull/9660): Proton trace units vs physical time | [comment](https://github.com/triton-lang/triton/pull/9660#issuecomment-7651011798) posted; docs change on [a branch](https://github.com/triton-lang/triton/compare/main...llmaza:triton:proton-trace-units-docs), PR offered |
 | [`proton-sigfpe/`](proton-sigfpe/) | Bug [triton-lang/triton#13238](https://github.com/triton-lang/triton/issues/13238), fix [#13239](https://github.com/triton-lang/triton/pull/13239) | open, not merged |
 | [`proton-keyerror/`](proton-keyerror/) | Bug [triton-lang/triton#13240](https://github.com/triton-lang/triton/issues/13240), fix [#13241](https://github.com/triton-lang/triton/pull/13241) | open, not merged |
 
